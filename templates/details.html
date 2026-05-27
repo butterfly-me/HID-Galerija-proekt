@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+</head>
+<<body class="container mt-4">
+    <a href="{% url 'index' %}" class="btn btn-outline-primary mb-3">Назад кон сите изложби</a>
+
+    <div class="jumbotron">
+        <h1>{{ izlozba.name }}</h1>
+        <p>Место: {{ izlozba.mesto }} | Датум: {{ izlozba.datum }}</p>
+    </div>
+
+    <hr>
+    <h3>Уметнички дела во оваа изложба:</h3>
+    <ul class="list-group">
+        {% for delo in izlozba.dela.all %}
+            <li class="list-group-item">
+                <strong>{{ delo.name }}</strong> - Автор: {{ delo.avtor.name }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">Нема дела во оваа изложба.</li>
+        {% endfor %}
+    </ul>
+</body>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+    <title>Галерија OZEUM</title>
+</head>
+<body class="container mt-4">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <a class="navbar-brand" href="{% url 'index' %}">OZEUM</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="{% url 'add' %}">Додади Изложба</a>
+        </div>
+    </nav>
+
+    <div class="row">
+        {% for i in izlozbi %}
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                {% if i.image %}
+                    <img src="{{ i.image.url }}" class="card-img-top" style="max-height: 300px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ i.name }}</h5>
+                    <p class="card-text">Место: {{ i.mesto }} | Датум: {{ i.datum|date:"d.m.Y" }}</p>
+                    <a href="{% url 'details' i.id %}" class="btn btn-primary">More Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
